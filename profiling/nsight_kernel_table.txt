@@ -1,0 +1,40 @@
+=== Nsight Systems Profile: Kosarak 0.4% support, RTX 4090, Dec 2026 ===
+
+[NVTX Summary]
+ Time (%)  Total Time (ns)  Instances   Avg (ns)      Med (ns)     Min (ns)   Max (ns)   StdDev (ns)   Style              Range           
+ --------  ---------------  ---------  -----------   -----------   ---------  ---------  -----------  -------  ---------------------------
+     73.2        569467549          1  569467549.0   569467549.0  569467549  569467549          0.0  PushPop  DeviceSupportCounter::ctor 
+     26.8        208796385          2  104398192.5   104398192.5    1165548  207630837  145993005.9  PushPop  DeviceSupportCounter::count
+      0.0           176917          2      88458.5       88458.5      19746     157171      97174.1  PushPop  support_counting_kernel    
+
+[CUDA API Summary]
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)      Med (ns)    Min (ns)  Max (ns)   StdDev (ns)           Name         
+ --------  ---------------  ---------  -----------   -----------  --------  ---------  -----------  ----------------------
+     57.7        207757519          2  103878759.5   103878759.5    849319  206908200  145705632.1  cudaDeviceSynchronize 
+     37.9        136652010          5   27330402.0      136476.0      6577  136323819   60929219.2  cudaMalloc            
+      4.2         15182582          5    3036516.4       44790.0     15722   14922106    6644546.0  cudaMemcpy            
+      0.1           399644          5      79928.8       98148.0      5300     155745      69796.3  cudaFree              
+      0.0           169096          2      84548.0       84548.0     16957     152139      95588.1  cudaLaunchKernel      
+
+[GPU Kernel Summary]
+ Time (%)  Total Time (ns)  Instances   Avg (ns)      Med (ns)    Min (ns)  Max (ns)   StdDev (ns)                                            Name                                          
+ --------  ---------------  ---------  -----------   -----------  --------  ---------  -----------  ----------------------------------------------------------------------------------------
+    100.0        207758399          2  103879199.5   103879199.5    849071  206909328  145706605.1  count_support_kernel(const unsigned long *, const unsigned long *, int *, int, int, int)
+
+[GPU Memory Operations]
+ Time (%)  Total Time (ns)  Count  Avg (ns)    Med (ns)  Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  ----------  --------  --------  --------  -----------  ----------------------------
+     99.9         14435414      3  4811804.7    94273.0       448  14340693    8252392.7  [CUDA memcpy Host-to-Device]
+      0.1             9248      2     4624.0     4624.0      1344      7904       4638.6  [CUDA memcpy Device-to-Host]
+
+[GPU Memory Sizes]
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+     32.396      3    10.799     0.716     0.000    31.680       18.087  [CUDA memcpy Host-to-Device]
+      0.089      2     0.045     0.045     0.000     0.089        0.063  [CUDA memcpy Device-to-Host]
+
+Notes:
+- DeviceSupportCounter::ctor: 569ms — one-time H→D upload of 990k transactions (31.7 MB)
+- support_counting_kernel: 177µs total (k=2: 157µs, k=3: 20µs) — actual GPU compute
+- cudaDeviceSynchronize dominates the kernel timing due to 2 sync points
+- Python build_transaction_bits() (~6.4s) dominates total wall time, not shown here

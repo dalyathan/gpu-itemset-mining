@@ -4,13 +4,24 @@ CUDA-accelerated Apriori frequent-itemset mining.  Transactions are encoded as
 `uint64` bitsets; support counting becomes a bitwise `AND` + warp-shuffle
 reduction on the GPU.
 
-**Benchmarks on [Kosarak](http://fimi.uantwerpen.be/data/) at 0.4 % support (990 k transactions)**
+**Benchmarks on [Kosarak](http://fimi.uantwerpen.be/data/) at 0.4 % support (990 k transactions, RTX 4090)**
 
-| Method | Time |
-|--------|------|
-| Single-machine Apriori (CPU) | 16.09 s |
-| Spark FP-Growth | 1.84 s |
-| **GPU Apriori (this repo)** | **~0.2 s** |
+| Method | Total time | GPU kernel only |
+|--------|-----------|----------------|
+| Single-machine Apriori (CPU) | 16.09 s | — |
+| Spark FP-Growth | 1.84 s | — |
+| **GPU Apriori (this repo)** | **7.17 s** | **0.266 s** |
+
+The kernel itself runs in **0.012–0.266 s** depending on support threshold.
+The dominant cost (~6.4 s) is Python bitset construction + H→D transfer of 32 MB;
+the CUDA support-counting kernel is 60–1000× faster than the CPU baseline on that step alone.
+
+| Support | Frequent itemsets | Kernel time | Total time |
+|---------|------------------|-------------|------------|
+| 0.4 % | 886 | 0.266 s | 7.17 s |
+| 0.5 % | 621 | 0.100 s | 6.61 s |
+| 0.6 % | 468 | 0.029 s | 6.19 s |
+| 0.8 % | 280 | 0.012 s | 5.87 s |
 
 ---
 

@@ -20,9 +20,6 @@ find_package(pybind11 CONFIG REQUIRED)
 add_library(support_counter STATIC
     src/support_counter.cu
 )
-set_target_properties(support_counter PROPERTIES
-    CUDA_SEPARABLE_COMPILATION ON
-)
 target_include_directories(support_counter PUBLIC src)
 target_link_libraries(support_counter PUBLIC
     CUDA::cudart
@@ -42,6 +39,7 @@ pybind11_add_module(gpu_mining_ext
     src/bindings.cpp
 )
 target_link_libraries(gpu_mining_ext PRIVATE support_counter)
+set_target_properties(gpu_mining_ext PROPERTIES CUDA_RESOLVE_DEVICE_SYMBOLS ON)
 
 # Install alongside the Python sources
 install(TARGETS gpu_mining_ext DESTINATION ${CMAKE_SOURCE_DIR}/python)

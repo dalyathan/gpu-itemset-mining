@@ -1,0 +1,198 @@
+[
+  {
+    "dataset": "data/kosarak.dat",
+    "num_transactions": 990002,
+    "min_support": 0.004,
+    "gpu_runs": [
+      {
+        "run": 0,
+        "num_frequent_itemsets": 886,
+        "timings": {
+          "phase1_cpu": 1.313265617005527,
+          "upload_transactions": 6.735757355985697,
+          "candidate_gen": 0.05291957902954891,
+          "gpu_kernel": 0.26629721495555714,
+          "total": 8.402213259018026
+        }
+      },
+      {
+        "run": 1,
+        "num_frequent_itemsets": 886,
+        "timings": {
+          "phase1_cpu": 1.275652676995378,
+          "upload_transactions": 5.557593526027631,
+          "candidate_gen": 0.05173815903253853,
+          "gpu_kernel": 0.2654623010312207,
+          "total": 7.173758535005618
+        }
+      },
+      {
+        "run": 2,
+        "num_frequent_itemsets": 886,
+        "timings": {
+          "phase1_cpu": 1.259438660054002,
+          "upload_transactions": 5.7389428919996135,
+          "candidate_gen": 0.05587394401663914,
+          "gpu_kernel": 0.2726570660015568,
+          "total": 7.361367917968892
+        }
+      }
+    ],
+    "gpu_summary": {
+      "mean": 7.645779903997512,
+      "std": 0.5403350106397935,
+      "min": 7.173758535005618
+    },
+    "published_baselines": {
+      "single_machine_apriori_s": 16.09,
+      "spark_apriori_s": 1.84
+    }
+  },
+  {
+    "dataset": "data/kosarak.dat",
+    "num_transactions": 990002,
+    "min_support": 0.005,
+    "gpu_runs": [
+      {
+        "run": 0,
+        "num_frequent_itemsets": 621,
+        "timings": {
+          "phase1_cpu": 1.3788066540146247,
+          "upload_transactions": 5.847114845004398,
+          "candidate_gen": 0.030010794987902045,
+          "gpu_kernel": 0.1056356219924055,
+          "total": 7.38776362297358
+        }
+      },
+      {
+        "run": 1,
+        "num_frequent_itemsets": 621,
+        "timings": {
+          "phase1_cpu": 1.3284871299983934,
+          "upload_transactions": 5.299258604005445,
+          "candidate_gen": 0.029533495078794658,
+          "gpu_kernel": 0.10074274695944041,
+          "total": 6.769089740002528
+        }
+      },
+      {
+        "run": 2,
+        "num_frequent_itemsets": 621,
+        "timings": {
+          "phase1_cpu": 1.245496905001346,
+          "upload_transactions": 5.221650402992964,
+          "candidate_gen": 0.027627594012301415,
+          "gpu_kernel": 0.09954197105253115,
+          "total": 6.606476927001495
+        }
+      }
+    ],
+    "gpu_summary": {
+      "mean": 6.921110096659201,
+      "std": 0.33658566710845034,
+      "min": 6.606476927001495
+    },
+    "published_baselines": {
+      "single_machine_apriori_s": 16.09,
+      "spark_apriori_s": 1.84
+    }
+  },
+  {
+    "dataset": "data/kosarak.dat",
+    "num_transactions": 990002,
+    "min_support": 0.006,
+    "gpu_runs": [
+      {
+        "run": 0,
+        "num_frequent_itemsets": 468,
+        "timings": {
+          "phase1_cpu": 1.2311041680513881,
+          "upload_transactions": 4.9020918639726005,
+          "candidate_gen": 0.017439373943489045,
+          "gpu_kernel": 0.028948113962542266,
+          "total": 6.187961440999061
+        }
+      },
+      {
+        "run": 1,
+        "num_frequent_itemsets": 468,
+        "timings": {
+          "phase1_cpu": 1.2117752470076084,
+          "upload_transactions": 5.055813277023844,
+          "candidate_gen": 0.016807786014396697,
+          "gpu_kernel": 0.028721620969008654,
+          "total": 6.32218322501285
+        }
+      },
+      {
+        "run": 2,
+        "num_frequent_itemsets": 468,
+        "timings": {
+          "phase1_cpu": 1.326068522001151,
+          "upload_transactions": 5.050214501039591,
+          "candidate_gen": 0.016602430026978254,
+          "gpu_kernel": 0.028999590955208987,
+          "total": 6.432727862033062
+        }
+      }
+    ],
+    "gpu_summary": {
+      "mean": 6.3142908426816575,
+      "std": 0.10008119200793833,
+      "min": 6.187961440999061
+    },
+    "published_baselines": {
+      "single_machine_apriori_s": 16.09,
+      "spark_apriori_s": 1.84
+    }
+  },
+  {
+    "dataset": "data/kosarak.dat",
+    "num_transactions": 990002,
+    "min_support": 0.008,
+    "gpu_runs": [
+      {
+        "run": 0,
+        "num_frequent_itemsets": 280,
+        "timings": {
+          "phase1_cpu": 1.2642277489649132,
+          "upload_transactions": 4.5868534540059045,
+          "candidate_gen": 0.0068089039996266365,
+          "gpu_kernel": 0.011818807979580015,
+          "total": 5.875801810005214
+        }
+      },
+      {
+        "run": 1,
+        "num_frequent_itemsets": 280,
+        "timings": {
+          "phase1_cpu": 1.2841433039866388,
+          "upload_transactions": 4.664409433025867,
+          "candidate_gen": 0.008147121989168227,
+          "gpu_kernel": 0.01179299398791045,
+          "total": 5.974463949969504
+        }
+      },
+      {
+        "run": 2,
+        "num_frequent_itemsets": 280,
+        "timings": {
+          "phase1_cpu": 1.221319678996224,
+          "upload_transactions": 4.61600904801162,
+          "candidate_gen": 0.00654888607095927,
+          "gpu_kernel": 0.011841616011224687,
+          "total": 5.866861636983231
+        }
+      }
+    ],
+    "gpu_summary": {
+      "mean": 5.905709132319316,
+      "std": 0.04875380590954705,
+      "min": 5.866861636983231
+    },
+    "published_baselines": {
+      "single_machine_apriori_s": 16.09,
+      "spark_apriori_s": 1.84
+    }
+  }
+]

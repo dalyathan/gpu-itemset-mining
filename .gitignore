@@ -19,7 +19,7 @@ Makefile
 install_manifest.txt
 
 # Runtime outputs
-results/*.json
+# results/*.json  — real benchmark results are committed
 logs/*.out
 logs/*.err
 profiling/reports/
