@@ -1,0 +1,66 @@
+# Template Kubernetes Job for one (support, N) configuration.
+# Used by generate_jobs.py — do not apply this file directly.
+#
+# PVC assumptions:
+#   kosarak-data  : ReadOnlyMany, contains kosarak.dat at /data/kosarak.dat
+#   results-pvc   : ReadWriteMany, job writes JSON to /results/
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: itemset-SUPPORT-NTRANS   # filled by generate_jobs.py
+  labels:
+    app: gpu-itemset-sweep
+    support: "SUPPORT"
+    ntrans: "NTRANS"
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: gpu-itemset-sweep
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: miner
+          image: gpu-itemset-mining:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - python3
+            - python/benchmark.py
+            - --data
+            - /data/kosarak.dat
+            - --support
+            - "SUPPORT"
+            - --max-transactions
+            - "NTRANS"
+            - --repeat
+            - "3"
+            - --output
+            - /results/SUPPORT_NTRANS.json
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+              memory: 16Gi
+              cpu: "4"
+            requests:
+              nvidia.com/gpu: "1"
+              memory: 8Gi
+              cpu: "2"
+          volumeMounts:
+            - name: data
+              mountPath: /data
+              readOnly: true
+            - name: results
+              mountPath: /results
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: kosarak-data
+        - name: results
+          persistentVolumeClaim:
+            claimName: results-pvc
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule

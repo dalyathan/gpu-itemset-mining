@@ -1,0 +1,35 @@
+# Build artifacts
+build/
+cmake_build/
+*.so
+*.o
+*.a
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+.eggs/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+install_manifest.txt
+
+# Runtime outputs
+results/*.json
+logs/*.out
+logs/*.err
+profiling/reports/
+k8s/jobs/
+
+# Data (large files — download separately)
+data/*.dat
+data/*.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
